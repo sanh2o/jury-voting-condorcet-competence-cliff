@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Condorcet Jury Competence Cliff</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #339</div>
+  <h1>How Condorcet Jury Competence Cliff is computed</h1>
+  <p class="thesis">Exact log-space binomial tail summation for Condorcet’s Jury Theorem under independent votes.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:var(--bg2,#f4f1ea);padding:12px 14px;border-radius:6px;overflow-x:auto">P_maj(n, p) = Σ_{k=⌊n/2⌋+1}^{n} C(n, k) · pᵏ · (1 − p)^(n−k)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul><li><strong>Condorcet (1785):</strong> Essai sur l'application de l'analyse à la probabilité des décisions.</li></ul>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul><li>Assumes independent jurors; media/deliberation correlation weakens effective group size.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({ brandMain: "12 Heads vs. 49% Bias", brandSub: "Majority-Vote Binomial Theorem", repo: "https://github.com/sanh2o/jury-voting-condorcet-competence-cliff", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'meth', footerHtml: '<span>Open data &amp; first principles</span><span>MIT License</span>' });
+</script>
+</body></html>

@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { majorityProb } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('6 competence points listed', () => assert.equal(data.ps.length, 6));
+test('p=0.5 on odd n gives exact 0.5', () => assert.ok(Math.abs(majorityProb(13, 0.5) - 0.5) < 1e-9));
+test('n=1 returns exact p', () => assert.ok(Math.abs(majorityProb(1, 0.65) - 0.65) < 1e-9));
+test('p=0.65 improves sharply from n=1 to n=25', () => assert.ok(majorityProb(25, 0.65) > 0.93));
+test('p=0.35 collapses below 0.08 at n=25', () => assert.ok(majorityProb(25, 0.35) < 0.08));
+test('symmetry: P(n,p) + P(n,1-p) = 1 for odd n', () => assert.ok(Math.abs(majorityProb(11, 0.62) + majorityProb(11, 0.38) - 1) < 1e-9));
+test('p=1 always returns 1', () => assert.equal(majorityProb(15, 1), 1));
+test('p=0 always returns 0', () => assert.equal(majorityProb(15, 0), 0));
+test('strictly increasing with p', () => assert.ok(majorityProb(13, 0.7) > majorityProb(13, 0.55)));
+test('n=13 at p=0.65 beats n=5 at p=0.65', () => assert.ok(majorityProb(13, 0.65) > majorityProb(5, 0.65)));
+test('n=13 at p=0.40 worse than n=1 at p=0.40', () => assert.ok(majorityProb(13, 0.40) < 0.40));
+test('ps sorted ascending', () => { for(let i=0;i<5;i++) assert.ok(data.ps[i] < data.ps[i+1]); });
